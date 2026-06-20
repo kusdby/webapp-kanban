@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  kanban:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kanban-dashboard:2.0
+    container_name: kusdby-kanban
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    volumes:
+      - /media/kusdby\x20storage/AppData/hermes/kanban-data:/data
+    labels:
+      - "casaos.app.name=KusDBY Kanban"
+      - "casaos.app.description=Personal Kanban Dashboard"
+      - "casaos.app.icon=https://cdn-icons-png.flaticon.com/512/2922/2922510.png"
